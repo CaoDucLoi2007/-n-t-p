@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Liên Hệ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Thông Tin Liên Hệ</h2>
+
+        <form id="contactForm" onsubmit="guiLienHe(event)">
+            <label for="hoten">Họ tên:</label>
+            <input type="text" id="hoten" name="hoten" placeholder="Nhập họ tên" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="example@gmail.com" required>
+
+            <label for="dienthoai">Điện thoại:</label>
+            <input type="tel" id="dienthoai" name="dienthoai" placeholder="0912345678" minlength="10" maxlength="11" required>
+
+            <label for="ngaysinh">Ngày sinh:</label>
+            <input type="date" id="ngaysinh" name="ngaysinh" required>
+
+            <button type="submit">Gửi liên hệ</button>
+        </form>
+
+        <p id="ketqua"></p>
+    </div>
+
+    <script>
+        function guiLienHe(event) {
+            event.preventDefault();
+
+            let hoten = document.getElementById("hoten").value;
+            let email = document.getElementById("email").value;
+            let dienthoai = document.getElementById("dienthoai").value;
+            let ngaysinh = document.getElementById("ngaysinh").value;
+
+            let isOnlyDigits = [...dienthoai].every(char => char >= "0" && char <= "9");
+            if (!isOnlyDigits || dienthoai.length < 10 || dienthoai.length > 11) {
+                document.getElementById("ketqua").innerHTML = "Số điện thoại phải gồm 10 đến 11 chữ số.";
+                return;
+            }
+
+            localStorage.setItem("hoten", hoten);
+            localStorage.setItem("email", email);
+            localStorage.setItem("dienthoai", dienthoai);
+            localStorage.setItem("ngaysinh", ngaysinh);
+
+            document.getElementById("ketqua").innerHTML =
+                "Xin chào " + hoten + "<br>" +
+                "Email: " + email + "<br>" +
+                "Điện thoại: " + dienthoai + "<br>" +
+                "Ngày sinh: " + ngaysinh;
+        }
+    </script>
+
+</body>
+</html>
